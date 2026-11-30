@@ -46,30 +46,33 @@ Walkie 4 is the fourth generation of EIC Chula's RoboCup@Home service robot. Spe
     \end{itemize}
     \item \textbf{Microphones:} Fifine K688
     \item \textbf{Battery:} Custom LFP battery pack (24\,V, 640\,Wh)
-    \item \textbf{Laptop:} ASUS ROG Strix SCAR 15 G543ZX-HF058W
+    \item \textbf{On-board Computer:}
+    \begin{itemize}
+        \item ASUS ROG Strix SCAR~18 G835LX
+        \item NVIDIA RTX 5090 Laptop GPU
+    \end{itemize}
 \end{itemize}
 
 \vspace{1pt}
 
 \section*{Software Description}
 \begin{itemize}[noitemsep,topsep=1pt,leftmargin=1.1em]
-    \item \textbf{OS \& Middleware:} Ubuntu~24.04~LTS, ROS~2 Jazzy
-    \item \textbf{Navigation:} SLAM Toolbox (mapping), Nav2 (AMCL, MPPI, STVL)
-    \item \textbf{Manipulation:} MoveIt~2 + in-house whole-body planning algorithm
-    \item \textbf{Perception:}
-    \begin{itemize}[noitemsep,topsep=0pt,leftmargin=1.2em]
-        \item Objects \& Pose: YOLOE-26s
-        \item People \& Embeddings: SCRFD + ArcFace (face), OSNet (body re-ID), CLIP
-    \end{itemize}
-    \item \textbf{Task Planning \& LLM:} ReAct agent with local LLM and optional cloud API
-    \item \textbf{Speech:} Silero~VAD, Faster-Whisper (STT), Kokoro~TTS
-    \item \textbf{Simulation:} MuJoCo, Isaac Sim
+    \item \textbf{OS \& Middleware:} Ubuntu~24.04~LTS, ROS~2 Jazzy, Zenoh (\texttt{rmw\_zenoh})
+    \item \textbf{Task Planning:} ReAct agent on RAI, LangChain, LangGraph; Qwen3.5-8B (local LLM); optional cloud LLM API; Mahoraga tool evolution*; \texttt{bubblewrap} sandbox
+    \item \textbf{Navigation:} SLAM Toolbox, Nav2 (AMCL, MPPI, STVL, Collision Monitor)
+    \item \textbf{Manipulation:} MoveIt~2, TRAC-IK, OMPL, Ruckig; whole-body bimanual commander*
+    \item \textbf{Perception:} YOLOE-26s-seg + ByteTrack (objects), YOLO26s-pose + BoT-SORT (people, pose), SCRFD + ArcFace (face), OSNet (body re-ID), CLIP ViT-B/16 (embeddings)
+    \item \textbf{Memory:} SQLite + \texttt{sqlite-vec}; spatial/person memory node*
+    \item \textbf{Speech \& Audio:} Silero~VAD, Faster-Whisper (STT), Kokoro~TTS, YAMNet (sound events)
+    \item \textbf{Simulation \& Tools:} MuJoCo, Gazebo, Isaac Sim, Blender, Foxglove Studio
     \item \textbf{Public Repository:} \url{https://github.com/EIC-Robocup}
 \end{itemize}
-  
+\noindent * Home-made software.
+
 \vspace{1pt}
 \section*{External Devices}
 \begin{itemize}[noitemsep,topsep=1pt,leftmargin=1.1em]
-    \item \textbf{Optional Companion Laptop:} ASUS ROG Strix SCAR~18 G835LX-SA008W
+    \item \textbf{Optional Companion Laptop:} ASUS ROG Strix SCAR~18 G835LX-SA008W (NVIDIA RTX 5090 Laptop GPU)
+    \item \textbf{Optional Cloud Services:} cloud LLM/STT APIs, used only when venue internet is reliable
 \end{itemize}
 \endgroup
