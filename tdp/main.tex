@@ -96,7 +96,7 @@ Domestic service tasks are open-ended: requests chain unseen combinations of act
 \section{Introduction}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-Team EIC Chula belongs to the Engineering Innovators Club at Chulalongkorn University, uniting undergraduate engineering students with campus robotics laboratories. Since our first RoboCup appearance in 2006 (3rd in Soccer), we achieved 2nd in Soccer (2007), 1st in Soccer and Rescue (2008), and four finishes in the RoboCup@Home Open Platform League: 6th (2010), 2nd (2022), 16th (2023), and 6th in Incheon (2026).
+Team EIC Chula belongs to the Engineering Innovator Club at Chulalongkorn University, uniting undergraduate engineering students with campus robotics laboratories. Since our first RoboCup appearance in 2006 (3rd in Soccer), we achieved 2nd in Soccer (2007), 1st in Soccer and Rescue (2008), and four finishes in the RoboCup@Home Open Platform League: 6th (2010), 2nd (2022), 16th (2023), and 6th in Incheon (2026).
 
 The core difficulty of domestic service robotics is that the task is not known in advance. A request such as \enquote{find the person wearing a red shirt in the living room, ask for their favorite drink, and bring it from the kitchen} chains navigation, perception, dialogue, memory, and manipulation in combinations no developer enumerated, while people interrupt, answer incompletely, or must be recognized again later. Our 2026 tool-calling LLM agent improved flexibility over state machines but exposed two limits: (1) it was only as capable as its hand-engineered per-task skills, and adding one skill per failure grew the prompt and degraded tool selection on the smaller local LLMs needed when venue internet is unavailable; and (2) splitting control across a Python SDK, an HTTP inference server, and separate sub-agents created fragile glue and DDS discovery/TF latency issues at the venue.
 
@@ -136,7 +136,7 @@ A single ROS~2 node executes a ReAct~\cite{yao2023react} tool-calling loop built
 Deterministic middleware wraps every LLM turn: (1) a \textbf{single-threaded FIFO task runner} serializes speech, operator text, and seeded tasks, while bare \emph{stop}/\emph{reset} commands bypass the LLM to immediately cancel active goals and clear the queue; (2) a \textbf{sequential tool guard} executes multi-call turns strictly in order, skipping dependent calls on failure; (3) a \textbf{code-enforced checklist and completion gate} reminds the model of open items each turn and re-prompts it if it stops early; (4) \textbf{blocking clarification and history repair} pause for human answers and patch interrupted tool-call histories, with bounded model calls and time per attempt; and (5) \textbf{live operator telemetry} streams reasoning summaries, checklists, and planned grasp markers to Foxglove Studio and console.
 
 \paragraph{Typed Tool Surface and LLM Backends.}
-\Cref{tab:tools} summarizes the atomic (single-operation) and bundled (tested multi-step) ROS~2 tools. The agent runs Qwen3.5-8B locally and has also been tested with optional cloud backends. Retrieval-based tool filtering is planned to bound prompt size as the library scales.
+\Cref{tab:tools} summarizes the atomic (single-operation) and bundled (tested multi-step) ROS~2 tools. The agent runs Qwen3.5-9B locally and has also been tested with optional cloud backends. Retrieval-based tool filtering is planned to bound prompt size as the library scales.
 
 \begin{table}[tb]
   \centering
